@@ -1,0 +1,51 @@
+name: 'Oscilloscope README Telemetry SVG'
+description: 'Generates an animated phosphor oscilloscope SVG banner for GitHub profile READMEs.'
+author: 'Ahmed Montaser'
+branding:
+  icon: 'activity'
+  color: 'blue'
+
+inputs:
+  title:
+    description: 'Header label displayed on the oscilloscope'
+    required: false
+    default: 'LAB TELEMETRY // OSCILLOSCOPE'
+  subtitle:
+    description: 'Status text shown in the top right'
+    required: false
+    default: 'ROS 2 • KiCad • ESP32 • MCP'
+  waveform:
+    description: 'Waveform type: sine, pwm, triangle, or otdr'
+    required: false
+    default: 'sine'
+  frequency:
+    description: 'Number of visible cycles across the screen (1-8)'
+    required: false
+    default: '3'
+  duty:
+    description: 'PWM duty cycle percent (10-90)'
+    required: false
+    default: '45'
+  accent:
+    description: 'Trace hex color (e.g. #34d399 or #38bdf8)'
+    required: false
+    default: '#34d399'
+  output:
+    description: 'Output SVG file path'
+    required: false
+    default: 'telemetry.svg'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Generate Oscilloscope SVG
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/generate_scope.py" \
+          --title "${{ inputs.title }}" \
+          --subtitle "${{ inputs.subtitle }}" \
+          --waveform "${{ inputs.waveform }}" \
+          --frequency "${{ inputs.frequency }}" \
+          --duty "${{ inputs.duty }}" \
+          --accent "${{ inputs.accent }}" \
+          --output "${{ inputs.output }}"
